@@ -106,7 +106,7 @@ $("deleteBtn").addEventListener("click",()=>{
 $("routeBtn").addEventListener("click",()=>{
   const p=points.find(x=>x.id===selectedPointId);if(!p)return;
   if(!currentPosition){toast("Primero activa tu ubicación.");detailDialog.close();locate();return;}
-  const url=`https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${currentPosition.lat}%2C${currentPosition.lng}%3B${p.lat}%2C${p.lng}`;
+ const url=`https://www.google.com/maps/dir/?api=1&origin=$DIL0,$DIL1&destination=$DIL2,$DIL3&travelmode=walking`;
   window.open(url,"_blank","noopener");
 });
 $("shareBtn").addEventListener("click",async()=>{
