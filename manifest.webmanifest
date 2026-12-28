@@ -1,0 +1,9 @@
+{
+  "name": "Mis Puntos GPS",
+  "short_name": "Mis Puntos",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1769e0",
+  "description": "Tu mapa personal de ubicaciones guardadas."
+}

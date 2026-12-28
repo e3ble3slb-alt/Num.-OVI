@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1769e0">
+  <title>Mis Puntos GPS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">TU MAPA PERSONAL</div>
+        <h1>Mis Puntos GPS</h1>
+      </div>
+      <button id="locateBtn" class="icon-btn" aria-label="Ir a mi ubicación" title="Mi ubicación">◎</button>
+    </header>
+
+    <section class="map-wrap" aria-label="Mapa">
+      <div id="map"></div>
+      <div class="map-hint" id="mapHint">Activa tu ubicación para centrar el mapa.</div>
+      <button id="addBtn" class="add-fab" aria-label="Guardar punto">＋</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Mis lugares</h2>
+          <p id="countLabel">Todavía no has guardado puntos</p>
+        </div>
+        <button id="shareBtn" class="text-btn">Compartir</button>
+      </div>
+      <div id="placesList" class="places-list">
+        <div class="empty-state">
+          <span class="empty-pin">⌖</span>
+          <strong>Tu mapa comienza aquí</strong>
+          <span>Guarda tu casa, escuela o cualquier lugar importante.</span>
+        </div>
+      </div>
+      <p class="privacy-note">🔒 En esta primera versión, tus puntos se guardan en este dispositivo.</p>
+    </section>
+  </main>
+
+  <dialog id="pointDialog">
+    <form method="dialog" id="pointForm">
+      <div class="dialog-head">
+        <div><span class="eyebrow">NUEVA UBICACIÓN</span><h2>Guardar un punto</h2></div>
+        <button class="close-btn" value="cancel" aria-label="Cerrar">×</button>
+      </div>
+      <label for="pointName">Nombre del lugar</label>
+      <input id="pointName" maxlength="50" placeholder="Ej. Mi casa" required>
+      <label for="pointCode">Etiqueta del punto</label>
+      <input id="pointCode" maxlength="12" placeholder="Ej. A" required>
+      <p id="coordsText" class="coords"></p>
+      <div class="dialog-actions">
+        <button class="secondary-btn" value="cancel">Cancelar</button>
+        <button id="savePointBtn" class="primary-btn" value="default">Guardar punto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div><span class="eyebrow">LUGAR GUARDADO</span><h2 id="detailTitle">Punto A</h2></div>
+        <button class="close-btn" value="cancel" aria-label="Cerrar">×</button>
+      </div>
+      <p id="detailCoords" class="coords"></p>
+      <p id="detailDistance" class="distance"></p>
+      <div class="dialog-actions">
+        <button id="routeBtn" class="secondary-btn" value="default">Cómo llegar caminando</button>
+        <button id="deleteBtn" class="danger-btn" value="default">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

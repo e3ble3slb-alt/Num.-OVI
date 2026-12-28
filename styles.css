@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#152238;background:#f4f7fb}
+body{margin:0;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:0 auto;min-height:100vh;background:#f4f7fb;display:flex;flex-direction:column}
+.topbar{padding:calc(env(safe-area-inset-top) + 14px) 18px 14px;display:flex;align-items:center;justify-content:space-between;background:#fff}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#6c7d94}
+h1{font-size:22px;margin:4px 0 0;letter-spacing:-.5px}
+.icon-btn{border:0;border-radius:50%;width:44px;height:44px;background:#eaf2ff;color:#1769e0;font-size:27px}
+.map-wrap{position:relative;height:48vh;min-height:320px;max-height:540px;background:#dce8e4}
+#map{height:100%;width:100%;z-index:1}
+.map-hint{position:absolute;z-index:500;top:12px;left:50%;transform:translateX(-50%);background:#fff;padding:9px 13px;border-radius:18px;box-shadow:0 3px 14px #14243a22;font-size:12px;white-space:nowrap;color:#53647b}
+.add-fab{position:absolute;z-index:500;right:18px;bottom:18px;width:58px;height:58px;border:0;border-radius:50%;background:#1769e0;color:#fff;font-size:34px;box-shadow:0 5px 18px #1769e055}
+.panel{background:#fff;border-radius:22px 22px 0 0;margin-top:-1px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));flex:1;box-shadow:0 -4px 20px #14243a0b}
+.panel-head{display:flex;align-items:center;justify-content:space-between}
+h2{font-size:19px;margin:0;letter-spacing:-.3px}
+.panel-head p{font-size:12px;color:#718096;margin:5px 0 0}
+.text-btn{border:0;background:transparent;color:#1769e0;font-weight:700;padding:9px}
+.places-list{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 15px;color:#738197;gap:7px}
+.empty-pin{font-size:34px;color:#1769e0}
+.empty-state strong{color:#24344d;font-size:14px}
+.empty-state span:last-child{font-size:12px}
+.place-row{display:flex;align-items:center;gap:12px;border:1px solid #e8edf4;border-radius:15px;padding:11px;background:#fff}
+.pin-badge{width:40px;height:40px;border-radius:13px;background:#eaf2ff;color:#1769e0;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.place-info{min-width:0;flex:1}
+.place-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place-info span{display:block;font-size:11px;color:#7b899d;margin-top:3px}
+.place-open{border:0;background:#f2f6fb;color:#1769e0;border-radius:10px;padding:9px 12px;font-weight:700}
+.privacy-note{font-size:11px;color:#8290a3;margin:16px 2px 0}
+dialog{border:0;border-radius:22px;padding:22px;width:min(92vw,430px);box-shadow:0 15px 60px #081a3340}
+dialog::backdrop{background:#10213b66;backdrop-filter:blur(3px)}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.dialog-head h2{margin-top:5px}
+.close-btn{border:0;background:#f1f4f8;border-radius:50%;width:34px;height:34px;font-size:23px;color:#617087}
+label{display:block;font-size:12px;font-weight:700;color:#53647b;margin:14px 0 7px}
+input{width:100%;border:1px solid #dce4ee;border-radius:12px;padding:13px;font-size:15px;outline:none}
+input:focus{border-color:#1769e0;box-shadow:0 0 0 3px #1769e018}
+.coords{font-size:11px;color:#8190a4;line-height:1.5;margin:14px 0}
+.dialog-actions{display:flex;gap:9px;margin-top:20px}
+.dialog-actions button{flex:1;border:0;border-radius:12px;padding:12px 9px;font-size:12px;font-weight:800}
+.primary-btn{background:#1769e0;color:#fff}
+.secondary-btn{background:#eaf2ff;color:#1769e0}
+.danger-btn{background:#fff0f0;color:#c63d48}
+.distance{font-weight:700;color:#1769e0;font-size:14px}
+.toast{position:fixed;z-index:1000;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#152238;color:#fff;padding:11px 16px;border-radius:20px;font-size:12px;transition:.2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.leaflet-popup-content-wrapper{border-radius:12px}
+@media(min-width:650px){.map-wrap{height:55vh}.panel{border-radius:22px;margin:12px}}
