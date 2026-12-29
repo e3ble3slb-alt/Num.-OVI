@@ -48,21 +48,54 @@ function render(){
   list.innerHTML=points.map(p=>`<div class="place-row"><div class="pin-badge">${escapeHtml(p.code)}</div><div class="place-info"><strong>${escapeHtml(p.name)}</strong><span>${formatCoord(p.lat)}, ${formatCoord(p.lng)}</span></div><button class="place-open" data-id="${p.id}">Ver</button></div>`).join("");
   list.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>showPoint(b.dataset.id)));
 }
+
 function locate(){
-  if(!navigator.geolocation){toast("Este navegador no permite obtener GPS.");return;}
-  $("mapHint").textContent="Buscando tu ubicación…";
-  navigator.geolocation.getCurrentPosition(pos=>{
-    currentPosition={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  if(!navigator.geolocation){
+    toast("Este navegador no permite obtener GPS.");
+    return;
+  }
+
+  $("mapHint").textContent="Siguiendo tu ubicación...";
+
+  if(window.gpsWatchId!==undefined) return;
+
+  window.gpsWatchId=navigator.geolocation.watchPosition(pos=>{
+    currentPosition={
+      lat:pos.coords.latitude,
+      lng:pos.coords.longitude
+    };
+
     map.setView([currentPosition.lat,currentPosition.lng],16);
+
     if(userMarker) map.removeLayer(userMarker);
-    userMarker=L.circleMarker([currentPosition.lat,currentPosition.lng],{radius:9,color:"#fff",weight:4,fillColor:"#1769e0",fillOpacity:1}).addTo(map).bindTooltip("Estás aquí");
-    $("mapHint").textContent="Ubicación actual detectada";
-    setTimeout(()=>$("mapHint").textContent="Pulsa ＋ para guardar el lugar donde estás.",3000);
+
+    userMarker=L.circleMarker(
+      [currentPosition.lat,currentPosition.lng],
+      {
+        radius:9,
+        color:"#fff",
+        weight:4,
+        fillColor:"#1769e0",
+        fillOpacity:1
+      }
+    ).addTo(map).bindTooltip("Estás aquí");
+
+    $("mapHint").textContent="GPS activo: ubicación actualizada";
+
   },err=>{
     $("mapHint").textContent="No se pudo obtener tu ubicación.";
-    toast(err.code===1?"Permite el acceso a la ubicación en Safari.":"No se pudo detectar el GPS. Inténtalo otra vez.");
-  },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+
+    toast(err.code===1
+      ?"Permite el acceso a la ubicación en Safari."
+      :"No se pudo detectar el GPS. Inténtalo otra vez."
+    );
+  },{
+    enableHighAccuracy:true,
+    timeout:15000,
+    maximumAge:3000
+  });
 }
+
 function openAdd(){
   if(!currentPosition){toast("Primero necesitamos detectar tu ubicación.");locate();return;}
   pendingPosition={...currentPosition};
