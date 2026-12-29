@@ -124,3 +124,4 @@ $("locateBtn").addEventListener("click",locate);
 $("addBtn").addEventListener("click",openAdd);
 render();
 setTimeout(()=>map.invalidateSize(),300);
+locate();
