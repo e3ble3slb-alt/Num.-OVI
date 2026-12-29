@@ -106,7 +106,8 @@ $("deleteBtn").addEventListener("click",()=>{
 $("routeBtn").addEventListener("click",()=>{
   const p=points.find(x=>x.id===selectedPointId);if(!p)return;
   if(!currentPosition){toast("Primero activa tu ubicación.");detailDialog.close();locate();return;}
-const url="https://www.google.com/maps/dir/?api=1&origin="+currentPosition.lat+","+currentPosition.lng+"&destination="+p.lat+","+p.lng+"&travelmode=walking";
+const url = `https://www.google.com/maps/dir/?api=1&origin=${currentPosition.lat},${currentPosition.lng}&destination=${p.lat},${p.lng}&travelmode=walking`;
+window.open(url,"_blank","noopener");
   window.open(url,"_blank","noopener");
 });
 $("shareBtn").addEventListener("click",async()=>{
